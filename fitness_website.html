@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PeakFit — Fitness & Wellness</title>
+  <meta name="description" content="PeakFit — modern responsive fitness website template (single-file)." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#9aa7b2;
+      --accent:#ff6b6b;
+      --accent-2:#6be3ff;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:0;background:linear-gradient(180deg,var(--bg),#071020);
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      color:#e6f0f3;line-height:1.45;-webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;padding-bottom:60px;
+    }
+
+    /* Container */
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#071020}
+    .brand h1{margin:0;font-size:18px}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:10px}
+    nav a:hover{color:#fff;background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),#ff8a8a);padding:10px 14px;border-radius:12px;color:#071020;font-weight:700;text-decoration:none}
+
+    /* Mobile nav */
+    .menu-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:10px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin:22px 0 36px}
+    .hero-left h2{font-size:34px;margin:0 0 10px}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .hero-cta{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.03);text-decoration:none;color:#eaf6fb;font-weight:700}
+    .primary{background:linear-gradient(90deg,var(--accent),#ff9368);color:#071020}
+
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{background:var(--card);padding:14px;border-radius:12px;min-width:110px;text-align:center}
+    .stat strong{display:block;font-size:20px}
+    .stat span{color:var(--muted);font-size:13px}
+
+    /* Card - subscription */
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:16px}
+    .price{font-size:28px;font-weight:800}
+    .price-sub{color:var(--muted);font-size:13px}
+
+    /* Sections */
+    section{margin:30px 0}
+    .grid{display:grid;gap:16px}
+    .features{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .feature{background:var(--card);padding:18px;border-radius:12px}
+    .feature h3{margin:0 0 8px}
+    .feature p{color:var(--muted);margin:0;font-size:14px}
+
+    /* Classes */
+    .classes-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .class-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .class-card h4{margin:6px 0}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .chip{background:rgba(255,255,255,0.04);padding:6px 8px;border-radius:999px;font-size:13px}
+
+    /* Trainers */
+    .trainers{display:flex;gap:12px;flex-wrap:wrap}
+    .trainer{background:var(--card);padding:12px;border-radius:12px;width:220px}
+    .avatar{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent-2),#7af0b8);display:flex;align-items:center;justify-content:center;font-weight:700;color:#04202b}
+
+    /* Pricing */
+    .pricing{display:flex;gap:12px;flex-wrap:wrap}
+    .plan{flex:1;min-width:220px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:16px;border-radius:12px}
+
+    /* Footer */
+    footer{margin-top:40px;color:var(--muted);font-size:14px;text-align:center}
+
+    /* Utilities */
+    .flex{display:flex;align-items:center}
+    .center{justify-content:center}
+    .spacer{flex:1}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      nav{display:none}
+      .menu-toggle{display:inline-flex}
+    }
+
+    @media (max-width:520px){
+      .container{padding:16px}
+      .hero-left h2{font-size:26px}
+    }
+
+    /* small animations */
+    .fade-up{opacity:0;transform:translateY(8px);transition:all .45s ease}
+    .fade-up.show{opacity:1;transform:none}
+
+    /* form */
+    form{display:grid;gap:10px}
+    input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;color:inherit}
+    input::placeholder,textarea::placeholder{color:var(--muted)}
+    .submit{padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),#ff9368);color:#071020;font-weight:700}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">PF</div>
+        <div>
+          <h1>PeakFit</h1>
+          <div style="font-size:12px;color:var(--muted)">Move. Sweat. Grow.</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#classes">Classes</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="flex" style="gap:8px">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <a class="cta" href="#pricing">Get Started</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h2>Stronger every day — Train with purpose</h2>
+        <p>Personalized plans, live classes, and coaches who actually care. Build strength, endurance and healthy habits with PeakFit.</p>
+
+        <div class="hero-cta">
+          <a class="btn primary" href="#pricing">Start 7‑day Free Trial</a>
+          <a class="btn" href="#classes">View Classes</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>120+</strong><span>Live classes / mo</span></div>
+          <div class="stat"><strong>4.9★</strong><span>User rating</span></div>
+          <div class="stat"><strong>35K</strong><span>Active members</span></div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div>
+              <div style="font-size:12px;color:var(--muted)">Premium Plan</div>
+              <div class="price">₹499 <span style="font-size:14px;color:var(--muted);font-weight:600">/ month</span></div>
+              <div class="price-sub">Billed monthly • Cancel anytime</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:12px;color:var(--muted)">Save</div>
+              <div style="font-weight:800;font-size:18px;color:#bffcff">20%</div>
+            </div>
+          </div>
+
+          <ul style="margin:10px 0 14px;color:var(--muted);padding-left:18px">
+            <li>Unlimited access to live & recorded classes</li>
+            <li>1:1 coaching (monthly)</li>
+            <li>Diet & nutrition plans</li>
+          </ul>
+
+          <a class="btn primary" href="#contact">Claim Trial</a>
+        </div>
+
+        <div style="margin-top:10px;color:var(--muted);font-size:13px">No credit card required • 7-day trial</div>
+      </aside>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="grid features">
+      <div class="feature fade-up">
+        <h3>Personalized Plans</h3>
+        <p>Workout plans tailored to your goals and schedule — built by certified trainers.</p>
+      </div>
+      <div class="feature fade-up">
+        <h3>Live & On‑Demand</h3>
+        <p>Join live group sessions or stream on-demand classes at any time.</p>
+      </div>
+      <div class="feature fade-up">
+        <h3>Nutrition Guidance</h3>
+        <p>Simple meal plans and habit coaching to support your training and recovery.</p>
+      </div>
+      <div class="feature fade-up">
+        <h3>Community</h3>
+        <p>Friendly community challenges and tracking to keep you consistent.</p>
+      </div>
+    </section>
+
+    <!-- CLASSES -->
+    <section id="classes">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <h2 style="margin:0">Classes</h2>
+        <div style="color:var(--muted)">Filter by type:</div>
+        <div class="chips" id="classFilters">
+          <button class="chip" data-filter="all">All</button>
+          <button class="chip" data-filter="strength">Strength</button>
+          <button class="chip" data-filter="cardio">Cardio</button>
+          <button class="chip" data-filter="yoga">Yoga</button>
+        </div>
+        <div class="spacer"></div>
+        <a class="btn" href="#contact">Book a Free Session</a>
+      </div>
+
+      <div class="grid classes-grid" id="classesGrid">
+        <!-- class items -->
+        <article class="class-card" data-type="strength">
+          <h4>Iron Pump</h4>
+          <div style="color:var(--muted)">45 min • Intermediate</div>
+          <div class="chips" style="margin-top:10px"><span class="chip">Weights</span><span class="chip">Compound</span></div>
+        </article>
+
+        <article class="class-card" data-type="cardio">
+          <h4>HIIT Blast</h4>
+          <div style="color:var(--muted)">30 min • All levels</div>
+          <div class="chips" style="margin-top:10px"><span class="chip">No Equipment</span><span class="chip">Intense</span></div>
+        </article>
+
+        <article class="class-card" data-type="yoga">
+          <h4>Flow & Restore</h4>
+          <div style="color:var(--muted)">60 min • Beginners</div>
+          <div class="chips" style="margin-top:10px"><span class="chip">Stretch</span><span class="chip">Mindful</span></div>
+        </article>
+
+        <article class="class-card" data-type="strength">
+          <h4>Functional Strength</h4>
+          <div style="color:var(--muted)">50 min • Intermediate</div>
+          <div class="chips" style="margin-top:10px"><span class="chip">Kettlebell</span><span class="chip">Core</span></div>
+        </article>
+
+        <article class="class-card" data-type="cardio">
+          <h4>Cycle Studio</h4>
+          <div style="color:var(--muted)">45 min • All levels</div>
+          <div class="chips" style="margin-top:10px"><span class="chip">Bike</span><span class="chip">Endurance</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- TRAINERS -->
+    <section id="trainers">
+      <h2>Meet the Coaches</h2>
+      <div class="trainers">
+        <div class="trainer fade-up">
+          <div class="avatar">AM</div>
+          <h4 style="margin:8px 0 2px">Aarav Mehta</h4>
+          <div style="color:var(--muted);font-size:13px">Strength & Conditioning</div>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">10+ years training athletes. Focus on safe progression and mobility.</p>
+        </div>
+
+        <div class="trainer fade-up">
+          <div class="avatar">SK</div>
+          <h4 style="margin:8px 0 2px">Sana Kaur</h4>
+          <div style="color:var(--muted);font-size:13px">Yoga & Recovery</div>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Specializes in mindful movement and breathwork.</p>
+        </div>
+
+        <div class="trainer fade-up">
+          <div class="avatar">RP</div>
+          <h4 style="margin:8px 0 2px">Rohit Patel</h4>
+          <div style="color:var(--muted);font-size:13px">Cardio & Endurance</div>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Loves energetic HIIT and endurance programming.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <h2>Membership Plans</h2>
+      <div class="pricing">
+        <div class="plan">
+          <h3>Basic</h3>
+          <div style="font-size:22px;font-weight:800">₹199<span style="font-size:13px;color:var(--muted)">/mo</span></div>
+          <p style="color:var(--muted)">Access to on-demand classes.</p>
+          <ul style="color:var(--muted);padding-left:18px">
+            <li>On-demand library</li>
+            <li>Community access</li>
+          </ul>
+          <a class="btn" href="#contact">Join Basic</a>
+        </div>
+
+        <div class="plan" style="border:2px solid rgba(255,255,255,0.06)">
+          <h3>Premium</h3>
+          <div style="font-size:22px;font-weight:800">₹499<span style="font-size:13px;color:var(--muted)">/mo</span></div>
+          <p style="color:var(--muted)">Live classes + 1:1 check-ins.</p>
+          <ul style="color:var(--muted);padding-left:18px">
+            <li>Live classes</li>
+            <li>Monthly coaching</li>
+            <li>Nutrition plan</li>
+          </ul>
+          <a class="btn primary" href="#contact">Get Premium</a>
+        </div>
+
+        <div class="plan">
+          <h3>Coach</h3>
+          <div style="font-size:22px;font-weight:800">₹1299<span style="font-size:13px;color:var(--muted)">/mo</span></div>
+          <p style="color:var(--muted)">Dedicated coach & tailored plan.</p>
+          <ul style="color:var(--muted);padding-left:18px">
+            <li>Weekly 1:1</li>
+            <li>Custom nutrition</li>
+            <li>Progress tracking</li>
+          </ul>
+          <a class="btn" href="#contact">Contact Sales</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start">
+        <div>
+          <form id="contactForm" onsubmit="return false;">
+            <label><span style="font-weight:600">Name</span>
+              <input id="name" placeholder="Your full name" required>
+            </label>
+            <label><span style="font-weight:600">Email</span>
+              <input id="email" type="email" placeholder="you@example.com" required>
+            </label>
+            <label><span style="font-weight:600">Message</span>
+              <textarea id="message" rows="4" placeholder="How can we help?" required></textarea>
+            </label>
+            <button class="submit" id="submitBtn">Send Message</button>
+            <div id="formMsg" style="margin-top:8px;color:var(--muted);font-size:13px"></div>
+          </form>
+        </div>
+
+        <aside style="background:var(--card);padding:14px;border-radius:12px">
+          <h4 style="margin-top:0">Studio Info</h4>
+          <p style="color:var(--muted);margin:4px 0">PeakFit Gym, Mumbai</p>
+          <p style="color:var(--muted);margin:4px 0">Mon - Sat • 5:30 AM - 10:00 PM</p>
+          <p style="color:var(--muted);margin:4px 0">Phone: +91 98765 43210</p>
+          <div style="height:10px"></div>
+          <a class="btn" href="#">Get Directions</a>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="margin-bottom:8px">© <span id="year"></span> PeakFit • Built with ❤️</div>
+      <div style="font-size:13px;color:var(--muted)">Simple single-file template — edit and host on GitHub Pages.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Small utilities and interactivity
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle (simple)
+    const menuToggle = document.getElementById('menuToggle');
+    menuToggle.addEventListener('click', ()=>{
+      const nav = document.querySelector('nav');
+      if(nav.style.display === 'flex'){nav.style.display = 'none'; menuToggle.textContent = '☰'}
+      else {nav.style.display = 'flex'; menuToggle.textContent = '✕'}
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const target = a.getAttribute('href');
+        if(target === '#') return;
+        const el = document.querySelector(target);
+        if(el){e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'});}
+      });
+    });
+
+    // Fade-up reveal on scroll
+    const faders = document.querySelectorAll('.fade-up');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+    },{threshold:0.15});
+    faders.forEach(f=>obs.observe(f));
+
+    // Class filtering
+    const filters = document.getElementById('classFilters');
+    filters.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      const type = btn.dataset.filter;
+      document.querySelectorAll('#classesGrid .class-card').forEach(card=>{
+        if(type === 'all' || card.dataset.type === type) card.style.display = '';
+        else card.style.display = 'none';
+      });
+      // active styling
+      filters.querySelectorAll('button').forEach(b=>b.style.background='');
+      btn.style.background='rgba(255,255,255,0.06)';
+    });
+
+    // Simple form validation + faux send
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      submitBtn.disabled = true; submitBtn.textContent = 'Sending...';
+      formMsg.textContent = '';
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // Basic checks
+      if(name.length < 2 || !email.includes('@') || message.length < 6){
+        formMsg.textContent = 'Please enter valid details.'; submitBtn.disabled = false; submitBtn.textContent = 'Send Message'; return;
+      }
+
+      // Simulate success (no backend in single-file). Replace with API call when available.
+      setTimeout(()=>{
+        formMsg.style.color = '#9bf2c9'; formMsg.textContent = 'Thanks! We received your message — we will reply soon.';
+        submitBtn.textContent = 'Sent';
+      },900);
+    });
+
+    // Accessibility: enable keyboard nav toggle for menu
+    menuToggle.addEventListener('keyup', (e)=>{ if(e.key === 'Enter') menuToggle.click(); });
+
+  </script>
+</body>
+</html>
